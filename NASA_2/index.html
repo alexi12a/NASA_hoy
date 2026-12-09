@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Universo Hoy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="anonymous-pro-regular">
+  <div class="app">
+    <aside class="sidebar">
+      <header class="header">
+        <h1 class="bruno-ace-sc-regular">El Universo Hoy</h1>
+        <p>Descubre una imagen del universo para cada día. Navega por el archivo o busca una fecha en particular.</p>
+      </header>
+
+      <section class="control-group">
+        <label>1. Modo de consulta</label>
+        <div class="mode-tabs" id="modeTabs">
+          <button id="listModeTab" class="tab active" data-mode="list" aria-controls="panelList" aria-pressed="true">Listado / Rango</button>
+          <button id="singleModeTab" class="tab" data-mode="single" aria-controls="panelSingle" aria-pressed="false">Fecha YYMMDD</button>
+        </div>
+      </section>
+
+      <section class="mode-panel list-panel" id="panelList" aria-hidden="false">
+        <fieldset class="filter-group pagination-group">
+          <legend>Controles de paginación</legend>
+          <div class="row-2">
+            <div>
+              <label for="pageInput">Página</label>
+              <input type="number" id="pageInput" min="1" value="1" />
+            </div>
+            <div>
+              <label for="perPageInput">Resultados</label>
+              <input type="number" id="perPageInput" min="1" max="25" value="8" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group date-range-group">
+          <legend>Rango de fechas</legend>
+          <div class="date-filter">
+            <label for="dateFromPicker">DATE_FROM</label>
+            <input type="date" id="dateFromPicker" class="date-picker" aria-label="Elegir fecha inicial" />
+            <small id="dateFromReadable" class="date-readable" aria-live="polite"></small>
+          </div>
+
+          <div class="date-filter">
+            <label for="dateToPicker">DATE_TO</label>
+            <input type="date" id="dateToPicker" class="date-picker" aria-label="Elegir fecha final" />
+            <small id="dateToReadable" class="date-readable" aria-live="polite"></small>
+          </div>
+          <small class="hint">Formato API: YYMMDD.</small>
+        </fieldset>
+      </section>
+
+      <!-- Consulta individual por código YYMMDD -->
+      <section class="control-group mode-panel hidden" id="panelSingle" aria-hidden="true">
+        <label for="legacyDateInput">Código de fecha (YYMMDD)</label>
+        <input type="text" id="legacyDateInput" maxlength="6" placeholder="Ej. 140918" value="140918" />
+        <small class="hint">Consulta <code>/apod-basic/{YYMMDD}</code> y habilita la ruta directa de HTML sin escapar.</small>
+      </section>
+
+      <div class="actions">
+        <button id="fetchBtn" class="btn-primary">Consultar</button>
+        <button id="latestBtn" class="btn-secondary">Recientes</button>
+      </div>
+
+      <details class="meta-box endpoint-accordion">
+        <summary>Ver endpoint / JSON</summary>
+        <div class="endpoint-content">
+          <div class="endpoint-toolbar">
+            <span class="endpoint-label">Endpoint activo</span>
+            <button id="copyEndpointBtn" class="copy-button" type="button" aria-describedby="copyFeedback">Copiar</button>
+          </div>
+          <code id="requestUrlDisplay"></code>
+          <small id="copyFeedback" class="copy-feedback" aria-live="polite"></small>
+        </div>
+      </details>
+    </aside>
+
+    <main class="viewport">
+      <div id="statusBanner" class="status-banner hidden"></div>
+
+      <!-- Vista individual -->
+      <article id="singleView" class="apod-card hidden">
+        <div class="media-box">
+          <img id="apodImage" alt="" />
+          <div id="nonImageFallback" class="fallback-box hidden">
+            <p id="fallbackText"></p>
+          </div>
+        </div>
+
+        <div class="details-box">
+          <div class="meta-row">
+            <span id="apodDate" class="pill"></span>
+            <span id="apodMediaType" class="pill muted-pill"></span>
+            <span id="apodPostId" class="pill muted-pill"></span>
+          </div>
+
+          <h2 id="apodTitle" class="bruno-ace-sc-regular"></h2>
+          <p id="apodExplanation" class="explanation"></p>
+        </div>
+      </article>
+
+      <!-- Vista de galería / listado -->
+      <section id="galleryView" class="gallery-grid hidden"></section>
+    </main>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
